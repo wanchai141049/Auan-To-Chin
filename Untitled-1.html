@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>อ้วนโต๊ะจีน | เมนูอาหารโต๊ะจีน โทนขาว-แดง-ทอง</title>
+  <!-- โหลดฟอนต์ภาษาไทยที่อ่านง่าย (Prompt & Noto Sans Thai) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            crimson: {
+              DEFAULT: '#B91C1C',
+              bright: '#DC2626',
+              dark: '#7F1D1D',
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              deep: '#C59B27',
+              soft: '#F5E8C7',
+            },
+          },
+          fontFamily: {
+            sans: ['Prompt', 'Noto Sans Thai', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* สไตล์เพิ่มเติมสำหรับความประณีตและแอนิเมชันนุ่มนวล */
+    body {
+      background-color: #FAF8F5;
+      color: #1F2937;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+    }
+
+    .gold-border-card {
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 10px 30px -10px rgba(185, 28, 28, 0.12), 0 0 0 1px rgba(212, 175, 55, 0.18);
+    }
+
+    .gold-shimmer {
+      background: linear-gradient(135deg, #B91C1C 0%, #991B1B 55%, #7F1D1D 100%);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ซ่อน scrollbar สำหรับแถบหมวดหมู่บนมือถือ */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#FAF8F5] text-gray-800 selection:bg-red-700 selection:text-white">
+
+  <!-- ==================== 1. แถบนำทาง (Sticky Navigation Bar) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D4AF37]/30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- โลโก้แบรนด์ -->
+        <a href="#home" class="flex items-center gap-3 group" aria-label="หน้าแรก อ้วนโต๊ะจีน">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border-2 border-[#D4AF37] flex items-center justify-center shadow-md overflow-hidden group-hover:scale-105 transition-transform">
+            <img
+              src="S__12394500.jpg"
+              alt="โลโก้ อ้วนโต๊ะจีน"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="leading-tight">
+            <span class="block text-lg sm:text-xl font-bold tracking-wide text-[#B91C1C]">อ้วนโต๊ะจีน</span>
+          </div>
+        </a>
+
+        <!-- ลิงก์นำทางหลัก (Desktop) -->
+        <nav class="hidden md:flex items-center gap-2 lg:gap-4" aria-label="เมนูหลัก">
+          <a href="#home" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-700 hover:text-[#B91C1C] hover:bg-red-50 transition-colors">
+            หน้าแรก
+          </a>
+          <a href="#menu-section" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-700 hover:text-[#B91C1C] hover:bg-red-50 transition-colors">
+            เมนูอาหาร
+          </a>
+          <a href="#contact-section" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-700 hover:text-[#B91C1C] hover:bg-red-50 transition-colors">
+            ติดต่อ
+          </a>
+        </nav>
+
+        <!-- ปุ่มตะกร้า/รายการที่เลือก + ปุ่มเมนูมือถือ -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden p-2.5 rounded-xl border border-[#D4AF37]/50 text-[#B91C1C] hover:bg-red-50 transition-colors"
+            aria-label="เปิดเมนูนำทาง"
+            aria-expanded="false"
+          >
+            <svg id="mobile-menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- เมนูมือถือแบบพับเก็บ -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-1 border-t border-[#D4AF37]/20 space-y-1 fade-in">
+        <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-red-50 hover:text-[#B91C1C]">หน้าแรก</a>
+        <a href="#menu-section" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-red-50 hover:text-[#B91C1C]">เมนูอาหาร</a>
+        <a href="#contact-section" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-red-50 hover:text-[#B91C1C]">ติดต่อ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ==================== 2. Hero Section ==================== -->
+    <section id="home" class="relative overflow-hidden gold-shimmer text-white">
+      <!-- ลวดลายทองตกแต่งพื้นหลัง -->
+      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#D4AF37]/15 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-white/5 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+        <div class="max-w-3xl mx-auto space-y-6 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#D4AF37]/60 text-[#F5E8C7] text-xs sm:text-sm font-medium">
+            <span>✦</span>
+            <span>อ้วนโต๊ะจีน • เสิร์ฟครบทุกสำรับ รสชาติต้นตำรับ</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+            สัมผัสมื้อพิเศษ
+            <span class="block text-[#F5E8C7] mt-1">หอมกรุ่น กลมกล่อม ถึงใจ</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-red-50/90 max-w-2xl mx-auto leading-relaxed font-light">
+            เลือกชมเมนูอาหารโต๊ะจีนจากอ้วนโต๊ะจีน
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. Interactive Menu Section ==================== -->
+    <section id="menu-section" class="bg-white border-y border-[#D4AF37]/30 py-14 sm:py-18">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs sm:text-sm font-bold tracking-widest text-[#C59B27] uppercase">Our Menu</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-gray-900 mt-1">เมนูอาหารทั้งหมด</h2>
+          <p class="text-sm sm:text-base text-gray-600 mt-2">
+            กรองตามหมวดหมู่หรือพิมพ์ค้นหาชื่อเมนูที่ต้องการได้ทันที
+          </p>
+        </div>
+
+        <!-- แถบค้นหาและตัวกรองหมวดหมู่ -->
+        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8">
+          <!-- หมวดหมู่ -->
+          <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="หมวดหมู่เมนูอาหาร">
+            <button type="button" data-category="all" class="cat-btn active shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#B91C1C] text-white border border-[#D4AF37] transition-all">ทั้งหมด</button>
+            <button type="button" data-category="hors-doeuvre" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">ออเดิร์ฟ</button>
+            <button type="button" data-category="pork" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">เมนูหมู</button>
+            <button type="button" data-category="chicken" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">เมนูไก่</button>
+            <button type="button" data-category="duck" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">เมนูเป็ด</button>
+            <button type="button" data-category="beef" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">เมนูเนื้อ</button>
+            <button type="button" data-category="fish" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">เมนูปลา</button>
+            <button type="button" data-category="steam" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">เมนูนึ่ง</button>
+            <button type="button" data-category="soup" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">น้ำแกง</button>
+            <button type="button" data-category="salad" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">ยำ</button>
+            <button type="button" data-category="stir-fry" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">ผัด</button>
+            <button type="button" data-category="seafood" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">อาหารทะเล</button>
+            <button type="button" data-category="fried" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">ของทอด</button>
+            <button type="button" data-category="dessert" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">ของหวาน</button>
+            <button type="button" data-category="other" class="cat-btn shrink-0 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#FAF8F5] text-gray-700 hover:bg-red-50 hover:text-[#B91C1C] border border-[#D4AF37]/40 transition-all">อื่นๆ</button>
+          </div>
+
+          <!-- ช่องค้นหา -->
+          <div class="relative w-full lg:w-80">
+            <input
+              id="menu-search"
+              type="search"
+              placeholder="ค้นหาชื่อเมนู เช่น ต้มยำ, กะเพรา, มะม่วง..."
+              class="w-full pl-11 pr-10 py-2.5 rounded-full bg-[#FAF8F5] border border-[#D4AF37]/60 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30 focus:border-[#B91C1C]"
+              aria-label="ค้นหาชื่อเมนูอาหาร"
+            />
+            <svg class="w-5 h-5 text-[#C59B27] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- กริดแสดงรายการเมนู -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- เติมข้อมูลด้วย JavaScript -->
+        </div>
+
+        <!-- สถานะไม่พบเมนู -->
+        <div id="empty-menu-state" class="hidden text-center py-14 px-4 rounded-3xl bg-[#FAF8F5] border border-dashed border-[#D4AF37]">
+          <p class="text-4xl mb-3">🍽️</p>
+          <h3 class="text-lg font-bold text-gray-900">ไม่พบเมนูที่ตรงกับการค้นหา</h3>
+          <p class="text-sm text-gray-600 mt-1">ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่ "ทั้งหมด"</p>
+          <button
+            id="reset-filter-btn"
+            type="button"
+            class="mt-4 px-5 py-2.5 rounded-full bg-[#B91C1C] text-white text-sm font-semibold hover:bg-[#DC2626] transition-colors"
+          >
+            ล้างตัวกรองทั้งหมด
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. Contact & Reservation Section ==================== -->
+    <section id="contact-section" class="bg-white border-t border-[#D4AF37]/30 py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs sm:text-sm font-bold tracking-widest text-[#C59B27] uppercase">Contact</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-gray-900 mt-1">ติดต่อเรา</h2>
+          <p class="text-sm sm:text-base text-gray-600 mt-2">
+            หากคุณสนใจสั่งอาหารของเราสามารถติดต่อตามช่องทางด้านล่างได้เลย
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- ข้อมูลร้าน -->
+          <div class="rounded-3xl p-6 sm:p-8 bg-[#FAF8F5] gold-border-card space-y-5 flex flex-col justify-center">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-[#B91C1C] text-[#F5E8C7] flex items-center justify-center shrink-0 font-bold">📍</div>
+              <div>
+                <h3 class="font-bold text-gray-900">ที่ตั้งร้าน</h3>
+                <p class="text-sm text-gray-600 mt-0.5">213/1 หมู่ 4 ตำบลโป่งงาม อำเภอแม่สาย จังหวัดเชียงราย 57130</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-[#B91C1C] text-[#F5E8C7] flex items-center justify-center shrink-0 font-bold">📞</div>
+              <div>
+                <h3 class="font-bold text-gray-900">ติดต่อโดยตรง</h3>
+                <p class="text-sm text-gray-600 mt-0.5">0846140945 อัง</p>
+                <p class="text-sm text-gray-600 mt-0.5">0824873260 แด</p>
+                <p class="text-xs font-semibold text-[#C59B27] mt-1.5">LINE Official: @daa85858585 หรือสามารถแอด LINE ผ่านเบอร์มือถือได้เลย</p>
+                <p class="text-xs font-semibold text-[#B91C1C] mt-1">Facebook: Archara Daa</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- การ์ดลิงก์ที่ตั้งร้าน -->
+          <div class="rounded-3xl overflow-hidden gold-shimmer text-white p-6 sm:p-8 relative border border-[#D4AF37] flex flex-col justify-between gap-6">
+            <div class="space-y-2">
+              <span class="text-xs uppercase tracking-widest text-[#F5E8C7]">Google Map</span>
+              <h3 class="text-xl sm:text-2xl font-bold">ติดต่อหน้าร้านได้ที่ อ้วนโต๊ะจีน บ้านถ้ำสันติสุข</h3>
+              <p class="text-sm text-red-100/90 leading-relaxed">
+                เปิดดูตำแหน่งที่ตั้งและเส้นทางนำทางไปยังร้านบน Google ได้ทันที
+              </p>
+            </div>
+            <div>
+              <a
+                href="https://share.google/9p6PMrol5pOJ87D34"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#D4AF37] text-[#581212] text-sm sm:text-base font-bold hover:bg-[#F5E8C7] transition-colors shadow-md"
+              >
+                <span>เปิดลิงก์อ้วนโต๊ะจีน บ้านถ้ำสันติสุข</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="gold-shimmer text-white border-t-2 border-[#D4AF37]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-bold text-lg text-[#F5E8C7]">อ้วนโต๊ะจีน</p>
+        <p class="text-xs text-red-100/80">สงวนลิขสิทธิ์ © 2026 อ้วนโต๊ะจีน • โทนสีขาว แดง ทอง</p>
+      </div>
+      <div class="flex items-center gap-4 text-xs sm:text-sm text-[#F5E8C7]">
+        <a href="#home" class="hover:underline">หน้าแรก</a>
+        <a href="#menu-section" class="hover:underline">เมนูอาหาร</a>
+        <a href="#contact-section" class="hover:underline">ติดต่อ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal ดูรูปเมนู -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden gold-border-card fade-in">
+      <div id="detail-visual" class="h-80 sm:h-[28rem] w-full relative bg-[#FAF8F5] border-b border-[#D4AF37]/40 overflow-hidden">
+        <img id="detail-image" src="" alt="" class="hidden w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent flex flex-col justify-end p-5 text-white">
+          <span id="detail-category" class="self-start px-3 py-1 rounded-full bg-white/90 text-[#B91C1C] text-xs font-bold mb-2"></span>
+          <h3 id="detail-title" class="text-2xl font-bold text-white drop-shadow"></h3>
+        </div>
+        <button
+          id="close-detail-btn"
+          type="button"
+          class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/95 text-[#7F1D1D] font-bold flex items-center justify-center shadow-md hover:bg-white transition-colors"
+          aria-label="ปิดหน้าต่างดูรูปเมนู"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div id="detail-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // จุดที่ 2: แสดงรูปใน renderDishArtwork (การ์ดเมนูแนะนำ และ กริดเมนูทั้งหมด)
+    function renderDishArtwork(item, heightClass = 'h-48') {
+      return `
+        <div class="relative ${heightClass} w-full bg-[#FAF8F5] overflow-hidden border-b border-[#D4AF37]/30">
+          ${item.image ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />` : ''}
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#B91C1C] text-xs font-bold border border-[#D4AF37]/60 shadow-xs">
+            ${item.categoryLabel}
+          </span>
+        </div>
+      `;
+    }
+
+    // จุดที่ 3: ใส่ลิงก์รูป (URL หรือ path รูป) ลงในช่อง image ของแต่ละเมนู
+    const MENU_ITEMS = [
+      {
+        id: 1,
+        name: 'ออเดิร์ฟ',
+        category: 'hors-doeuvre',
+        categoryLabel: 'ออเดิร์ฟ',
+        tags: ['ออเดิร์ฟ'],
+        image: 'LINE_ALBUM_241269_261224_1.jpg', // ใส่ลิงก์รูปหรือ path รูปออเดิร์ฟช่องที่ 1
+      },
+      {
+        id: 2,
+        name: 'ออเดิร์ฟ',
+        category: 'hors-doeuvre',
+        categoryLabel: 'ออเดิร์ฟ',
+        tags: ['ออเดิร์ฟ'],
+        image: 'ออเดิร์ฟ2.jpg', // ใส่ลิงก์รูปหรือ path รูปออเดิร์ฟช่องที่ 2
+      },
+      {
+        id: 3,
+        name: 'ออเดิร์ฟ',
+        category: 'hors-doeuvre',
+        categoryLabel: 'ออเดิร์ฟ',
+        tags: ['ออเดิร์ฟ'],
+        image: 'ออเดิร์ฟ3.jpg', // ใส่ลิงก์รูปหรือ path รูปออเดิร์ฟช่องที่ 3
+      },
+      {
+        id: 4,
+        name: 'ออเดิร์ฟ',
+        category: 'hors-doeuvre',
+        categoryLabel: 'ออเดิร์ฟ',
+        tags: ['ออเดิร์ฟ'],
+        image: 'ออเดิร์ฟ4.jpg', // ใส่ลิงก์รูปหรือ path รูปออเดิร์ฟช่องที่ 4
+      },
+      {
+        id: 5,
+        name: 'ขาหมู',
+        category: 'pork',
+        categoryLabel: 'เมนูหมู',
+        tags: ['เมนูหมู'],
+        image: 'ขาหมู.jpg', // ใส่ลิงก์รูปหรือ path รูปขาหมู
+      },
+      {
+        id: 6,
+        name: 'ขาหมู (ไม่มีคากิ)',
+        category: 'pork',
+        categoryLabel: 'เมนูหมู',
+        tags: ['เมนูหมู'],
+        image: 'ขาหมู (ไม่มีคากิ).jpg', // ใส่ลิงก์รูปหรือ path รูปขาหมู (ไม่มีคากิ)
+      },
+      {
+        id: 7,
+        name: 'หมูสามชั้นพะโล้',
+        category: 'pork',
+        categoryLabel: 'เมนูหมู',
+        tags: ['เมนูหมู'],
+        image: 'หมูสามชั้นพะโล้.jpg', // ใส่ลิงก์รูปหรือ path รูปหมูสามชั้นพะโล้
+      },
+      {
+        id: 8,
+        name: 'ลาบหมู',
+        category: 'pork',
+        categoryLabel: 'เมนูหมู',
+        tags: ['เมนูหมู'],
+        image: 'LINE_ALBUM_241269_261224_59.jpg', // ใส่ลิงก์รูปหรือ path รูปลาบหมู
+      },
+      {
+        id: 9,
+        name: 'ลาบอีสาน',
+        category: 'pork',
+        categoryLabel: 'เมนูหมู',
+        tags: ['เมนูหมู'],
+        image: 'LINE_ALBUM_241269_261224_60.jpg', // ใส่ลิงก์รูปหรือ path รูปลาบอีสาน
+      },
+      {
+        id: 10,
+        name: 'ซี่โครงอะลูผงกะหรี่',
+        category: 'pork',
+        categoryLabel: 'เมนูหมู',
+        tags: ['เมนูหมู'],
+        image: 'LINE_ALBUM_241269_261224_68.jpg', // ใส่ลิงก์รูปหรือ path รูปซี่โครงอะลูผงกะหรี่
+      },
+      {
+        id: 68,
+        name: 'ไก่ดำผัดขิง',
+        category: 'chicken',
+        categoryLabel: 'เมนูไก่',
+        tags: ['เมนูไก่'],
+        image: 'ไก่ดำผัดขิง.jpg', // ใส่ลิงก์รูปหรือ path รูปไก่ดำผัดขิง
+      },
+      {
+        id: 69,
+        name: 'ไก่ขาวผัดขิง',
+        category: 'chicken',
+        categoryLabel: 'เมนูไก่',
+        tags: ['เมนูไก่'],
+        image: 'ไก่ขาวผัดขิง.jpg', // ใส่ลิงก์รูปหรือ path รูปไก่ขาวผัดขิง
+      },
+      {
+        id: 70,
+        name: 'ไก่ต้มน้ำปลา',
+        category: 'chicken',
+        categoryLabel: 'เมนูไก่',
+        tags: ['เมนูไก่'],
+        image: 'ไก่ต้มน้ำปลา.jpg', // ใส่ลิงก์รูปหรือ path รูปไก่ต้มน้ำปลา
+      },
+      {
+        id: 71,
+        name: 'ไก่ต้มซีอิ๊ว',
+        category: 'chicken',
+        categoryLabel: 'เมนูไก่',
+        tags: ['เมนูไก่'],
+        image: 'ไก่ต้มซีอิ๊ว.jpg', // ใส่ลิงก์รูปหรือ path รูปไก่ต้มซีอิ๊ว
+      },
+      {
+        id: 72,
+        name: 'ไก่มันอะลูกผัดผงกะหรี่',
+        category: 'chicken',
+        categoryLabel: 'เมนูไก่',
+        tags: ['เมนูไก่'],
+        image: 'LINE_ALBUM_241269_261224_70.jpg', // ใส่ลิงก์รูปหรือ path รูปไก่มันอะลูกผัดผงกะหรี่
+      },
+      {
+        id: 76,
+        name: 'เป็ดย่าง',
+        category: 'duck',
+        categoryLabel: 'เมนูเป็ด',
+        tags: ['เมนูเป็ด'],
+        image: 'LINE_ALBUM_241269_261224_2.jpg', // ใส่ลิงก์รูปหรือ path รูปเป็ดย่าง
+      },
+      {
+        id: 83,
+        name: 'เนื้อวัวอะลูผงกะหรี่',
+        category: 'beef',
+        categoryLabel: 'เมนูเนื้อ',
+        tags: ['เมนูเนื้อ'],
+        image: 'LINE_ALBUM_241269_261224_69.jpg', // ใส่ลิงก์รูปหรือ path รูปเนื้อวัวอะลูผงกะหรี่
+      },
+      {
+        id: 11,
+        name: 'สามชั้นผักดอง',
+        category: 'steam',
+        categoryLabel: 'เมนูนึ่ง',
+        tags: ['เมนูนึ่ง'],
+        image: 'สามชั้นผักดอง.jpg', // ใส่ลิงก์รูปหรือ path รูปสามชั้นผักดอง
+      },
+      {
+        id: 12,
+        name: 'สามชั้นฟักทอง',
+        category: 'steam',
+        categoryLabel: 'เมนูนึ่ง',
+        tags: ['เมนูนึ่ง'],
+        image: 'สามชั้นฟักทอง.jpg', // ใส่ลิงก์รูปหรือ path รูปสามชั้นฟักทอง
+      },
+      {
+        id: 13,
+        name: 'ซี่โครงลูกเดือย',
+        category: 'steam',
+        categoryLabel: 'เมนูนึ่ง',
+        tags: ['เมนูนึ่ง'],
+        image: 'LINE_ALBUM_241269_261224_3.jpg', // ใส่ลิงก์รูปหรือ path รูปซี่โครงลูกเดือย
+      },
+      {
+        id: 14,
+        name: 'ไก่ลูกเดือย',
+        category: 'steam',
+        categoryLabel: 'เมนูนึ่ง',
+        tags: ['เมนูนึ่ง'],
+        image: 'LINE_ALBUM_241269_261224_4.jpg', // ใส่ลิงก์รูปหรือ path รูปไก่ลูกเดือย
+      },
+      {
+        id: 15,
+        name: 'ยำหูหมูแบบยูนนาน',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_5.jpg', // ใส่ลิงก์รูปหรือ path รูปยำหูหมูแบบยูนนาน
+      },
+      {
+        id: 16,
+        name: 'ยำวุ้นเส้นหมูแบบยูนนาน',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_6.jpg', // ใส่ลิงก์รูปหรือ path รูปยำวุ้นเส้นหมูแบบยูนนาน
+      },
+      {
+        id: 17,
+        name: 'ยำเซี่ยงไฮ้ยูนนาน',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_7.jpg', // ใส่ลิงก์รูปหรือ path รูปยำเซี่ยงไฮ้ยูนนาน
+      },
+      {
+        id: 18,
+        name: 'ยำข้าวฟืนแบบยูนนาน',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_8.jpg', // ใส่ลิงก์รูปหรือ path รูปยำข้าวฟืนแบบยูนนาน
+      },
+      {
+        id: 19,
+        name: 'ยำไทยไทย',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_9.jpg', // ใส่ลิงก์รูปหรือ path รูปยำไทยไทย
+      },
+      {
+        id: 20,
+        name: 'ยำแหนม',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_10.jpg', // ใส่ลิงก์รูปหรือ path รูปยำแหนม
+      },
+      {
+        id: 21,
+        name: 'ยำแมงกะพรุน',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_11.jpg', // ใส่ลิงก์รูปหรือ path รูปยำแมงกะพรุน
+      },
+      {
+        id: 22,
+        name: 'ยำหมูยอ',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_12.jpg', // ใส่ลิงก์รูปหรือ path รูปยำหมูยอ
+      },
+      {
+        id: 23,
+        name: 'ยำรวมทะเล',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_13.jpg', // ใส่ลิงก์รูปหรือ path รูปยำรวมทะเล
+      },
+      {
+        id: 24,
+        name: 'ปลาดุกฟู',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_14.jpg', // ใส่ลิงก์รูปหรือ path รูปปลาดุกฟู
+      },
+      {
+        id: 25,
+        name: 'ยำไข่เยี่ยวม้า',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_15.jpg', // ใส่ลิงก์รูปหรือ path รูปยำไข่เยี่ยวม้า
+      },
+      {
+        id: 26,
+        name: 'ยำเล็บมือนาง',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_16.jpg', // ใส่ลิงก์รูปหรือ path รูปยำเล็บมือนาง
+      },
+      {
+        id: 27,
+        name: 'ยำโบราณ',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_17.jpg', // ใส่ลิงก์รูปหรือ path รูปยำโบราณ
+      },
+      {
+        id: 28,
+        name: 'หมูนึ่งมะนาว',
+        category: 'salad',
+        categoryLabel: 'ยำ',
+        tags: ['ยำ'],
+        image: 'LINE_ALBUM_241269_261224_18.jpg', // ใส่ลิงก์รูปหรือ path รูปหมูนึ่งมะนาว
+      },
+      {
+        id: 29,
+        name: 'ปลามะเขือเทศ',
+        category: 'fish',
+        categoryLabel: 'เมนูปลา',
+        tags: ['เมนูปลา'],
+        image: 'LINE_ALBUM_241269_261224_19.jpg', // ใส่ลิงก์รูปหรือ path รูปปลามะเขือเทศ
+      },
+      {
+        id: 30,
+        name: 'ปลานึ่งมะนาว',
+        category: 'fish',
+        categoryLabel: 'เมนูปลา',
+        tags: ['เมนูปลา'],
+        image: 'LINE_ALBUM_241269_261224_20.jpg', // ใส่ลิงก์รูปหรือ path รูปปลานึ่งมะนาว
+      },
+      {
+        id: 31,
+        name: 'ปลาอาข่า',
+        category: 'fish',
+        categoryLabel: 'เมนูปลา',
+        tags: ['เมนูปลา'],
+        image: 'LINE_ALBUM_241269_261224_25.jpg', // ใส่ลิงก์รูปหรือ path รูปปลาอาข่า
+      },
+      {
+        id: 32,
+        name: 'ปลาทอดสมุนไพร',
+        category: 'fish',
+        categoryLabel: 'เมนูปลา',
+        tags: ['เมนูปลา'],
+        image: 'LINE_ALBUM_241269_261224_24.jpg', // ใส่ลิงก์รูปหรือ path รูปปลาทอดสมุนไพร
+      },
+      {
+        id: 33,
+        name: 'ปลานึ่งบ๊วย',
+        category: 'fish',
+        categoryLabel: 'เมนูปลา',
+        tags: ['เมนูปลา'],
+        image: 'LINE_ALBUM_241269_261224_23.jpg', // ใส่ลิงก์รูปหรือ path รูปปลานึ่งบ๊วย
+      },
+      {
+        id: 34,
+        name: 'ปลาลุยสวน',
+        category: 'fish',
+        categoryLabel: 'เมนูปลา',
+        tags: ['เมนูปลา'],
+        image: 'LINE_ALBUM_241269_261224_22.jpg', // ใส่ลิงก์รูปหรือ path รูปปลาลุยสวน
+      },
+      {
+        id: 35,
+        name: 'ปลาซีอิ๊ว',
+        category: 'fish',
+        categoryLabel: 'เมนูปลา',
+        tags: ['เมนูปลา'],
+        image: 'LINE_ALBUM_241269_261224_21.jpg', // ใส่ลิงก์รูปหรือ path รูปปลาซีอิ๊ว
+      },
+      {
+        id: 36,
+        name: 'ปลาผัดฉ่า',
+        category: 'fish',
+        categoryLabel: 'เมนูปลา',
+        tags: ['เมนูปลา'],
+        image: 'LINE_ALBUM_241269_261224_26.jpg', // ใส่ลิงก์รูปหรือ path รูปปลาผัดฉ่า
+      },
+      {
+        id: 37,
+        name: 'ปลาเปรี้ยวหวาน',
+        category: 'fish',
+        categoryLabel: 'เมนูปลา',
+        tags: ['เมนูปลา'],
+        image: 'LINE_ALBUM_241269_261224_27.jpg', // ใส่ลิงก์รูปหรือ path รูปปลาเปรี้ยวหวาน
+      },
+      {
+        id: 38,
+        name: 'ปลาราดพริก',
+        category: 'fish',
+        categoryLabel: 'เมนูปลา',
+        tags: ['เมนูปลา'],
+        image: 'LINE_ALBUM_241269_261224_28.jpg', // ใส่ลิงก์รูปหรือ path รูปปลาราดพริก
+      },
+      {
+        id: 39,
+        name: 'ต้มส้มปลาแปะซะ',
+        category: 'fish',
+        categoryLabel: 'เมนูปลา',
+        tags: ['เมนูปลา'],
+        image: 'LINE_ALBUM_241269_261224_29.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มส้มปลาแปะซะ
+      },
+      {
+        id: 40,
+        name: 'ต้มไก่ดำ',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_30.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มไก่ดำ
+      },
+      {
+        id: 41,
+        name: 'ต้มไก่ขาว',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_31.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มไก่ขาว
+      },
+      {
+        id: 42,
+        name: 'ต้มจืด',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_32.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มจืด
+      },
+      {
+        id: 43,
+        name: 'ต้มลังโก',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_33.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มลังโก
+      },
+      {
+        id: 44,
+        name: 'ต้มกระเพาะปลา',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_34.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มกระเพาะปลา
+      },
+      {
+        id: 45,
+        name: 'ต้มเนื้อวัว',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_35.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มเนื้อวัว
+      },
+      {
+        id: 46,
+        name: 'ปลาต้มเผือก',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_36.jpg', // ใส่ลิงก์รูปหรือ path รูปปลาต้มเผือก
+      },
+      {
+        id: 47,
+        name: 'ต้มซุยุ',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_37.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มซุยุ
+      },
+      {
+        id: 48,
+        name: 'ต้มกระเพาะหมู',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_38.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มกระเพาะหมู
+      },
+      {
+        id: 49,
+        name: 'ซี่โครงต้มเผือก',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_39.jpg', // ใส่ลิงก์รูปหรือ path รูปซี่โครงต้มเผือก
+      },
+      {
+        id: 50,
+        name: 'ต้มยอดมะระหวาน',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_40.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มยอดมะระหวาน
+      },
+      {
+        id: 51,
+        name: 'ต้มเยื่อไผ่',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_41.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มเยื่อไผ่
+      },
+      {
+        id: 52,
+        name: 'ต้มปลิงทะเล (แท้)',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_42.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มปลิงทะเล (แท้)
+      },
+      {
+        id: 53,
+        name: 'เนื้อปลิงทะเล (แท้)',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_43.jpg', // ใส่ลิงก์รูปหรือ path รูปเนื้อปลิงทะเล (แท้)
+      },
+      {
+        id: 54,
+        name: 'ต้มปลิงทะเล (ปลอม)',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_44.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มปลิงทะเล (ปลอม)
+      },
+      {
+        id: 55,
+        name: 'ต้มยำกุ้ง (หม้อไฟ)',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_45.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มยำกุ้ง (หม้อไฟ)
+      },
+      {
+        id: 56,
+        name: 'ต้มยำรวมทะเล',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_46.jpg', // ใส่ลิงก์รูปหรือ path รูปต้มยำรวมทะเล
+      },
+      {
+        id: 57,
+        name: 'เย็นตาโฟ',
+        category: 'soup',
+        categoryLabel: 'น้ำแกง',
+        tags: ['น้ำแกง'],
+        image: 'LINE_ALBUM_241269_261224_47.jpg', // ใส่ลิงก์รูปหรือ path รูปเย็นตาโฟ
+      },
+      {
+        id: 58,
+        name: 'ผัดผักรวมมิตร',
+        category: 'stir-fry',
+        categoryLabel: 'ผัด',
+        tags: ['ผัด'],
+        image: 'LINE_ALBUM_241269_261224_48.jpg', // ใส่ลิงก์รูปหรือ path รูปผัดผักรวมมิตร
+      },
+      {
+        id: 59,
+        name: 'ผัดถั่วกุ้ง',
+        category: 'stir-fry',
+        categoryLabel: 'ผัด',
+        tags: ['ผัด'],
+        image: 'LINE_ALBUM_241269_261224_49.jpg', // ใส่ลิงก์รูปหรือ path รูปผัดถั่วกุ้ง
+      },
+      {
+        id: 60,
+        name: 'ผัดถั่วลันเตาแฮม',
+        category: 'stir-fry',
+        categoryLabel: 'ผัด',
+        tags: ['ผัด'],
+        image: 'LINE_ALBUM_241269_261224_50.jpg', // ใส่ลิงก์รูปหรือ path รูปผัดถั่วลันเตาแฮม
+      },
+      {
+        id: 61,
+        name: 'ผัดหน่อไม้ฝรั่งกุ้ง',
+        category: 'stir-fry',
+        categoryLabel: 'ผัด',
+        tags: ['ผัด'],
+        image: 'LINE_ALBUM_241269_261224_51.jpg', // ใส่ลิงก์รูปหรือ path รูปผัดหน่อไม้ฝรั่งกุ้ง
+      },
+      {
+        id: 62,
+        name: 'ผัดบรอกโคลีกุ้ง',
+        category: 'stir-fry',
+        categoryLabel: 'ผัด',
+        tags: ['ผัด'],
+        image: 'LINE_ALBUM_241269_261224_52.jpg', // ใส่ลิงก์รูปหรือ path รูปผัดบรอกโคลีกุ้ง
+      },
+      {
+        id: 63,
+        name: 'ผัดยอดมะระ',
+        category: 'stir-fry',
+        categoryLabel: 'ผัด',
+        tags: ['ผัด'],
+        image: 'LINE_ALBUM_241269_261224_53.jpg', // ใส่ลิงก์รูปหรือ path รูปผัดยอดมะระ
+      },
+      {
+        id: 64,
+        name: 'ผัดแปดเซียน',
+        category: 'stir-fry',
+        categoryLabel: 'ผัด',
+        tags: ['ผัด'],
+        image: 'LINE_ALBUM_241269_261224_54.jpg', // ใส่ลิงก์รูปหรือ path รูปผัดแปดเซียน
+      },
+      {
+        id: 65,
+        name: 'ผัดปลาหมึก',
+        category: 'stir-fry',
+        categoryLabel: 'ผัด',
+        tags: ['ผัด'],
+        image: 'LINE_ALBUM_241269_261224_55.jpg', // ใส่ลิงก์รูปหรือ path รูปผัดปลาหมึก
+      },
+      {
+        id: 66,
+        name: 'ซี่โครงผัดเปรี้ยวหวาน',
+        category: 'stir-fry',
+        categoryLabel: 'ผัด',
+        tags: ['ผัด'],
+        image: 'LINE_ALBUM_241269_261224_56.jpg', // ใส่ลิงก์รูปหรือ path รูปซี่โครงผัดเปรี้ยวหวาน
+      },
+      {
+        id: 67,
+        name: 'หมูสามชั้นผัดพริก',
+        category: 'stir-fry',
+        categoryLabel: 'ผัด',
+        tags: ['ผัด'],
+        image: 'LINE_ALBUM_241269_261224_57.jpg', // ใส่ลิงก์รูปหรือ path รูปหมูสามชั้นผัดพริก
+      },
+      {
+        id: 73,
+        name: 'กุ้งผัดพริกเกลือ',
+        category: 'seafood',
+        categoryLabel: 'อาหารทะเล',
+        tags: ['อาหารทะเล'],
+        image: 'LINE_ALBUM_241269_261224_58.jpg', // ใส่ลิงก์รูปหรือ path รูปกุ้งผัดพริกเกลือ
+      },
+      {
+        id: 74,
+        name: 'กุ้งผัดผงกะหรี่',
+        category: 'seafood',
+        categoryLabel: 'อาหารทะเล',
+        tags: ['อาหารทะเล'],
+        image: 'LINE_ALBUM_241269_261224_67.jpg', // ใส่ลิงก์รูปหรือ path รูปกุ้งผัดผงกะหรี่
+      },
+      {
+        id: 75,
+        name: 'ห่อหมกทะเล',
+        category: 'seafood',
+        categoryLabel: 'อาหารทะเล',
+        tags: ['อาหารทะเล'],
+        image: 'LINE_ALBUM_241269_261224_61.jpg', // ใส่ลิงก์รูปหรือ path รูปห่อหมกทะเล
+      },
+      {
+        id: 77,
+        name: 'แหนมหมูทอด',
+        category: 'fried',
+        categoryLabel: 'ของทอด',
+        tags: ['ของทอด'],
+        image: 'LINE_ALBUM_241269_261224_62.jpg', // ใส่ลิงก์รูปหรือ path รูปแหนมหมูทอด
+      },
+      {
+        id: 78,
+        name: 'ซูยุ',
+        category: 'fried',
+        categoryLabel: 'ของทอด',
+        tags: ['ของทอด'],
+        image: 'LINE_ALBUM_241269_261224_63.jpg', // ใส่ลิงก์รูปหรือ path รูปซูยุ
+      },
+      {
+        id: 79,
+        name: 'ไข่ม้วนทอด',
+        category: 'fried',
+        categoryLabel: 'ของทอด',
+        tags: ['ของทอด'],
+        image: 'LINE_ALBUM_241269_261224_64.jpg', // ใส่ลิงก์รูปหรือ path รูปไข่ม้วนทอด
+      },
+      {
+        id: 80,
+        name: 'ปีกไก่ทอด',
+        category: 'fried',
+        categoryLabel: 'ของทอด',
+        tags: ['ของทอด'],
+        image: 'LINE_ALBUM_241269_261224_65.jpg', // ใส่ลิงก์รูปหรือ path รูปปีกไก่ทอด
+      },
+      {
+        id: 81,
+        name: 'เนื้อวัวทอด',
+        category: 'fried',
+        categoryLabel: 'ของทอด',
+        tags: ['ของทอด'],
+        image: 'LINE_ALBUM_241269_261224_66.jpg', // ใส่ลิงก์รูปหรือ path รูปเนื้อวัวทอด
+      },
+      {
+        id: 82,
+        name: 'แผ่นนมทอด',
+        category: 'fried',
+        categoryLabel: 'ของทอด',
+        tags: ['ของทอด'],
+        image: 'LINE_ALBUM_241269_261224_71.jpg', // ใส่ลิงก์รูปหรือ path รูปแผ่นนมทอด
+      },
+      {
+        id: 84,
+        name: 'สลัดกุ้ง',
+        category: 'other',
+        categoryLabel: 'อื่นๆ',
+        tags: ['อื่นๆ'],
+        image: 'LINE_ALBUM_241269_261224_72.jpg', // ใส่ลิงก์รูปหรือ path รูปสลัดกุ้ง
+      },
+      {
+        id: 85,
+        name: 'สลัดผลไม้',
+        category: 'other',
+        categoryLabel: 'อื่นๆ',
+        tags: ['อื่นๆ'],
+        image: 'LINE_ALBUM_241269_261224_73.jpg', // ใส่ลิงก์รูปหรือ path รูปสลัดผลไม้
+      },
+      {
+        id: 86,
+        name: 'ผัดหมี่ซั่ว',
+        category: 'other',
+        categoryLabel: 'อื่นๆ',
+        tags: ['อื่นๆ'],
+        image: 'LINE_ALBUM_241269_261224_74.jpg', // ใส่ลิงก์รูปหรือ path รูปผัดหมี่ซั่ว
+      },
+      {
+        id: 87,
+        name: 'ของหวานแปดเซียน',
+        category: 'dessert',
+        categoryLabel: 'ของหวาน',
+        tags: ['ของหวาน'],
+        image: 'LINE_ALBUM_241269_261224_75.jpg', // ใส่ลิงก์รูปหรือ path รูปของหวานแปดเซียน
+      },
+      {
+        id: 88,
+        name: 'ของหวานรวมมิตร',
+        category: 'dessert',
+        categoryLabel: 'ของหวาน',
+        tags: ['ของหวาน'],
+        image: 'S__12394498.jpg', // ใส่ลิงก์รูปหรือ path รูปของหวานรวมมิตร
+      },
+    ];
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let currentDetailId = null;
+
+    function renderMenuGrid() {
+      const grid = document.getElementById('menu-grid');
+      const emptyEl = document.getElementById('empty-menu-state');
+
+      const filtered = MENU_ITEMS.filter((item) => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQuery = !q || item.name.toLowerCase().includes(q) || item.tags.some((t) => t.toLowerCase().includes(q));
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article onclick="openDetailModal(${item.id})" class="cursor-pointer bg-[#FAF8F5] rounded-3xl overflow-hidden border border-[#D4AF37]/45 hover:border-[#B91C1C]/60 hover:shadow-md transition-all flex flex-col">
+            ${renderDishArtwork(item, 'h-44')}
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <h3 class="text-lg font-bold text-gray-900">${item.name}</h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.map((t) => `<span class="px-2.5 py-0.5 rounded-full bg-white border border-[#D4AF37]/40 text-xs text-gray-600">${t}</span>`).join('')}
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function updateCategoryButtons() {
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        const isActive = btn.dataset.category === activeCategory;
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('bg-[#B91C1C]', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('bg-[#FAF8F5]', !isActive);
+        btn.classList.toggle('text-gray-700', !isActive);
+      });
+    }
+
+    function openDetailModal(id) {
+      const item = MENU_ITEMS.find((m) => m.id === id);
+      if (!item) return;
+      currentDetailId = id;
+      document.getElementById('detail-category').textContent = item.categoryLabel;
+      document.getElementById('detail-title').textContent = item.name;
+
+      const detailImg = document.getElementById('detail-image');
+      if (item.image) {
+        detailImg.src = item.image;
+        detailImg.alt = item.name;
+        detailImg.classList.remove('hidden');
+      } else {
+        detailImg.removeAttribute('src');
+        detailImg.alt = '';
+        detailImg.classList.add('hidden');
+      }
+
+      const tagsEl = document.getElementById('detail-tags');
+      tagsEl.innerHTML = item.tags
+        .map((t) => `<span class="px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#D4AF37]/50 text-xs font-medium text-gray-700">${t}</span>`)
+        .join('');
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      const detailImg = document.getElementById('detail-image');
+      detailImg.removeAttribute('src');
+      detailImg.classList.add('hidden');
+      currentDetailId = null;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMenuGrid();
+
+      // เมนูมือถือ
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', isOpen);
+        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // ค้นหาเมนู
+      const searchInput = document.getElementById('menu-search');
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderMenuGrid();
+      });
+
+      // ปุ่มล้างตัวกรอง
+      document.getElementById('reset-filter-btn').addEventListener('click', () => {
+        activeCategory = 'all';
+        searchQuery = '';
+        searchInput.value = '';
+        updateCategoryButtons();
+        renderMenuGrid();
+      });
+
+      // หมวดหมู่
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.category;
+          updateCategoryButtons();
+          renderMenuGrid();
+        });
+      });
+
+      // ปิด Modal
+      document.getElementById('close-detail-btn').addEventListener('click', closeDetailModal);
+      document.getElementById('detail-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'detail-modal') closeDetailModal();
+      });
+    });
+  </script>
+</body>
+</html>
